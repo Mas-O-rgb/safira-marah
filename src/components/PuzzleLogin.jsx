@@ -101,6 +101,7 @@ export default function PuzzleLogin({ onComplete }) {
   };
 
   const onDown = (e, id) => {
+    e.stopPropagation();
     if (locked[id] || done) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     setDrag(id);
@@ -127,6 +128,7 @@ export default function PuzzleLogin({ onComplete }) {
     <div
       onPointerMove={onMove}
       onPointerUp={onUp}
+      onPointerCancel={onUp}
       className="relative flex flex-col items-center justify-between h-dvh w-full bg-[#faf7f5] overflow-hidden overscroll-none select-none touch-none py-14 px-4"
     >
       <div className={`text-center z-10 transition-opacity duration-500 ${done ? 'opacity-0' : 'opacity-100'}`}>
@@ -136,7 +138,7 @@ export default function PuzzleLogin({ onComplete }) {
       </div>
 
       <div className="relative w-[176px] h-[176px] sm:w-[200px] sm:h-[200px] flex items-center justify-center my-auto">
-        <svg viewBox="0 0 200 200" className={`absolute inset-0 w-full h-full transition-opacity duration-300 ${done ? 'opacity-0' : 'opacity-100'}`}>
+        <svg viewBox="0 0 200 200" className={`absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300 ${done ? 'opacity-0' : 'opacity-100'}`}>
           {PIECES.map((p) => (
             <path key={p.id} d={p.path} fill="rgba(255,255,255,0.65)" stroke="#d1d5db" strokeWidth="1.5" strokeDasharray="4 4" />
           ))}
@@ -148,20 +150,29 @@ export default function PuzzleLogin({ onComplete }) {
           return (
             <div
               key={p.id}
-              onPointerDown={(e) => onDown(e, p.id)}
               style={{
                 transform: `translate(${pos[p.id].x}px, ${pos[p.id].y}px) rotate(${isLock || isDrag ? 0 : p.rot}deg) scale(${isDrag ? 1.08 : 1})`,
                 zIndex: isDrag ? 30 : isLock ? 10 : 20,
                 transition: isDrag ? 'none' : 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)',
               }}
-              className={`absolute inset-0 will-change-transform ${isLock ? 'pointer-events-none' : 'cursor-grab active:cursor-grabbing'} ${done ? 'opacity-0 transition-opacity duration-200' : 'opacity-100'}`}
+              className={`absolute inset-0 pointer-events-none will-change-transform ${done ? 'opacity-0 transition-opacity duration-200' : 'opacity-100'}`}
             >
-              <svg viewBox="0 0 200 200" className="w-full h-full overflow-visible drop-shadow-md">
+              <svg viewBox="0 0 200 200" className="w-full h-full overflow-visible pointer-events-none drop-shadow-md">
                 <defs>
                   <clipPath id={`c-${p.id}`}><path d={p.path} /></clipPath>
                 </defs>
-                <path d={p.path} fill="#ffffff" stroke="#f3f4f6" strokeWidth="1" />
-                <g clipPath={`url(#c-${p.id})`}><path d={HEART_D} fill="#dc2626" /></g>
+                {/* Area sentuh hanya aktif tepat di atas bentuk kepingan puzzle */}
+                <path
+                  d={p.path}
+                  fill="#ffffff"
+                  stroke="#f3f4f6"
+                  strokeWidth="1"
+                  onPointerDown={(e) => onDown(e, p.id)}
+                  className={isLock ? 'pointer-events-none' : 'pointer-events-auto cursor-grab active:cursor-grabbing'}
+                />
+                <g clipPath={`url(#c-${p.id})`} className="pointer-events-none">
+                  <path d={HEART_D} fill="#dc2626" />
+                </g>
               </svg>
             </div>
           );

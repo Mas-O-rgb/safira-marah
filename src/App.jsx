@@ -7,7 +7,7 @@ function App() {
   const [page, setPage] = useState('puzzle');
 
   return (
-    <main className="relative min-h-dvh w-full overflow-hidden">
+    <main className="relative min-h-dvh w-full overflow-x-hidden">
       {page === 'puzzle' && <PuzzleLogin onComplete={() => setPage('tree')} />}
 
       {page === 'tree' && (

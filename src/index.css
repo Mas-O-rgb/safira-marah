@@ -25,10 +25,167 @@
   }
 }
 
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatHeartUp {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -65px) scale(1.25);
+  }
+}
+
+@keyframes gentleWiggle {
+  0%, 100% {
+    transform: rotate(-6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-3px);
+  }
+}
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    transform: translate(0, 0) rotate(-35deg) scaleX(0.3);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-45px, 32px) rotate(-35deg) scaleX(1);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-240px, 170px) rotate(-35deg) scaleX(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes tailWagLeft {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes tailWagRight {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes catHeadTilt {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@import url('https://googleapis.com');
+
+.font-brush {
+  font-family: 'Kaushan Script', cursive;
+}
+
+.font-cursive {
+  font-family: 'Great Vibes', cursive;
+}
+
+
+.animate-twinkle {
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.animate-shooting-star {
+  animation: shootingStar 4.2s ease-in-out infinite;
+}
+
+.animate-tail-left {
+  transform-origin: 10px 58px;
+  animation: tailWagLeft 2.2s ease-in-out infinite;
+}
+
+.animate-tail-right {
+  transform-origin: 28px 55px;
+  animation: tailWagRight 2.2s ease-in-out infinite;
+}
+
+.animate-cat-lean {
+  transform-origin: 20px 26px;
+  animation: catHeadTilt 3.8s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-float-heart {
+  animation: floatHeartUp 0.9s ease-out forwards;
+  pointer-events: none;
+}
+
+.animate-wiggle {
+  animation: gentleWiggle 2.4s ease-in-out infinite;
+}
+
 .animate-leaf-fall {
   animation: fallLeaf 4.5s ease-in-out infinite;
 }
 
+@keyframes petalDrift {
+  0% {
+    transform: translateY(-10vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(48vh) translateX(28px) rotate(180deg);
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(108vh) translateX(-20px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal-drift {
+  animation: petalDrift linear infinite;
+  will-change: transform, opacity;
+}
 
 @keyframes flowerBurstAndPart {
   0% {

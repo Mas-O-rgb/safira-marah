@@ -19,6 +19,31 @@ const MAZE_ROWS = [
 
 const MAZE_GRID = MAZE_ROWS.map((row) => row.split('').map(Number));
 
+// Avatar Kucing Pixel Putih (Pemain) & Kucing Pixel Hitam (Tujuan)
+function MazeCatAvatar({ isBlack }) {
+  const fill = isBlack ? '#09090b' : '#ffffff';
+  const stroke = isBlack ? 'none' : '#9d174d';
+  const eye = isBlack ? '#fde047' : '#ec4899';
+
+  return (
+    <svg viewBox="0 0 16 16" shapeRendering="crispEdges" className="w-5 h-5 sm:w-6 sm:h-6">
+      {/* Telinga & Kepala */}
+      <path
+        d="M3 2h2v2H3z M11 2h2v2h-2z M3 4h10v7H3z M2 6h12v4H2z"
+        fill={fill}
+        stroke={stroke}
+        strokeWidth={isBlack ? 0 : 0.7}
+      />
+      {/* Mata & Hidung */}
+      <rect x="5" y="7" width="1.5" height="1.5" fill={eye} />
+      <rect x="9.5" y="7" width="1.5" height="1.5" fill={eye} />
+      <rect x="7.2" y="9" width="1.6" height="1" fill="#f43f5e" />
+      {/* Badan & Kaki */}
+      <path d="M4 11h8v3H4z M4 14h2v1H4z M10 14h2v1h-2z" fill={fill} />
+    </svg>
+  );
+}
+
 export default function MazeGames({ onBack }) {
   const [step, setStep] = useState('intro');
   const [noPos, setNoPos] = useState({ x: 0, y: 0 });
@@ -93,10 +118,10 @@ export default function MazeGames({ onBack }) {
       {step === 'details' && (
         <div className="flex flex-col items-center justify-center min-h-dvh w-full bg-[#f5f3f4] px-4">
           <div className="w-full max-w-[330px] bg-white rounded-3xl p-6 shadow-xl border-2 border-dashed border-pink-300 text-center">
-            <div className="text-5xl mb-2">🧸💗🐻</div>
+            <div className="text-5xl mb-2">🐱💗🐈‍⬛</div>
             <h2 className="text-2xl font-extrabold text-[#9d174d] mb-2">Game Details 💕</h2>
             <p className="text-xs text-gray-600 mb-3">
-              You will play a cute maze game. 💓
+              Help the white kitty find the black kitty! 💓
               <br />
               Reach the end to get your reward!
             </p>
@@ -126,12 +151,12 @@ export default function MazeGames({ onBack }) {
                   return (
                     <div
                       key={`${rIdx}-${cIdx}`}
-                      className={`w-[22px] h-[22px] sm:w-[28px] sm:h-[28px] flex items-center justify-center text-sm sm:text-base ${
+                      className={`w-[22px] h-[22px] sm:w-[28px] sm:h-[28px] flex items-center justify-center ${
                         cell === 1 ? 'bg-[#701a75]' : 'bg-[#fce7f3]'
                       }`}
                     >
-                      {isPlayer && <span>👧🏻</span>}
-                      {isGoal && !isPlayer && <span>🧍🏻‍♂️</span>}
+                      {isPlayer && <MazeCatAvatar isBlack={false} />}
+                      {isGoal && !isPlayer && <MazeCatAvatar isBlack={true} />}
                     </div>
                   );
                 })
