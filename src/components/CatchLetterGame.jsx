@@ -7,78 +7,111 @@ export default function CatchLetterGame({ onBack }) {
   const [playerX, setPlayerX] = useState(50);
   const [envelopes, setEnvelopes] = useState([]);
   const [popups, setPopups] = useState([]);
-  const [won, setWon] = useState(false);
+  const [status, setStatus] = useState('playing'); // 'playing' | 'won' | 'lost'
 
   const areaRef = useRef(null);
   const playerXRef = useRef(50);
-  const wonRef = useRef(false);
+  const statusRef = useRef('playing');
+  const envelopesRef = useRef([]);
+  const scoreRef = useRef(0);
 
   useEffect(() => {
     playerXRef.current = playerX;
   }, [playerX]);
 
   useEffect(() => {
-    wonRef.current = won;
-  }, [won]);
+    statusRef.current = status;
+  }, [status]);
 
-  // Spawn amplop jatuh berkala
+  // Spawn amplop jatuh berkala saat bermain
   useEffect(() => {
-    if (won) return;
+    if (status !== 'playing') return;
+
     const spawn = setInterval(() => {
-      setEnvelopes((prev) => [
-        ...prev,
-        {
-          id: Date.now() + Math.random(),
-          x: 10 + Math.random() * 80,
-          y: -5,
-          speed: 0.75 + Math.random() * 0.45,
-        },
-      ]);
-    }, 1150);
+      if (statusRef.current !== 'playing') return;
+      const newEnv = {
+        id: Date.now() + Math.random(),
+        x: 12 + Math.random() * 76,
+        y: -5,
+        speed: 0.72 + Math.random() * 0.4,
+      };
+      envelopesRef.current = [...envelopesRef.current, newEnv];
+      setEnvelopes(envelopesRef.current);
+    }, 1200);
+
     return () => clearInterval(spawn);
-  }, [won]);
+  }, [status]);
 
-  // Gerakkan amplop & deteksi tangkapan
+  // Game loop utama: gerakkan amplop, hitung tangkapan (+1 pasti), & cek jika ada yang jatuh
   useEffect(() => {
-    if (won) return;
+    if (status !== 'playing') return;
+
     const loop = setInterval(() => {
-      setEnvelopes((prev) => {
-        const next = [];
-        for (const env of prev) {
-          const nextY = env.y + env.speed;
-          const caught =
-            nextY >= 74 && nextY <= 89 && Math.abs(env.x - playerXRef.current) <= 13;
+      if (statusRef.current !== 'playing') return;
 
-          if (caught) {
-            const popId = Date.now() + Math.random();
-            setPopups((p) => [...p, { id: popId, x: playerXRef.current }]);
-            setTimeout(() => {
-              setPopups((p) => p.filter((item) => item.id !== popId));
-            }, 600);
+      const currentList = envelopesRef.current;
+      const nextList = [];
+      let caughtNow = 0;
+      let missed = false;
 
-            setScore((s) => {
-              const updated = s + 1;
-              if (updated >= TARGET_SCORE) setWon(true);
-              return Math.min(updated, TARGET_SCORE);
-            });
-          } else if (nextY < 102) {
-            next.push({ ...env, y: nextY });
-          }
+      for (let i = 0; i < currentList.length; i += 1) {
+        const env = currentList[i];
+        const nextY = env.y + env.speed;
+        const isTouching =
+          nextY >= 74 && nextY <= 89 && Math.abs(env.x - playerXRef.current) <= 14;
+
+        if (isTouching) {
+          caughtNow += 1;
+        } else if (nextY >= 96) {
+          missed = true;
+        } else {
+          nextList.push({ ...env, y: nextY });
         }
-        return next;
-      });
+      }
+
+      if (missed) {
+        envelopesRef.current = [];
+        setEnvelopes([]);
+        statusRef.current = 'lost';
+        setStatus('lost');
+        return;
+      }
+
+      envelopesRef.current = nextList;
+      setEnvelopes(nextList);
+
+      if (caughtNow > 0) {
+        const popId = Date.now() + Math.random();
+        const popX = playerXRef.current;
+        setPopups((prev) => [...prev, { id: popId, x: popX }]);
+        setTimeout(() => {
+          setPopups((prev) => prev.filter((item) => item.id !== popId));
+        }, 600);
+
+        const nextScore = Math.min(scoreRef.current + caughtNow, TARGET_SCORE);
+        scoreRef.current = nextScore;
+        setScore(nextScore);
+
+        if (nextScore >= TARGET_SCORE) {
+          envelopesRef.current = [];
+          setEnvelopes([]);
+          statusRef.current = 'won';
+          setStatus('won');
+        }
+      }
     }, 24);
+
     return () => clearInterval(loop);
-  }, [won]);
+  }, [status]);
 
   // Kontrol tombol panah keyboard
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (wonRef.current) return;
+      if (statusRef.current !== 'playing') return;
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
-        setPlayerX((x) => Math.max(12, x - 8));
+        setPlayerX((x) => Math.max(12, x - 9));
       } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
-        setPlayerX((x) => Math.min(88, x + 8));
+        setPlayerX((x) => Math.min(88, x + 9));
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -86,18 +119,21 @@ export default function CatchLetterGame({ onBack }) {
   }, []);
 
   const updatePointerX = (clientX) => {
-    if (!areaRef.current || won) return;
+    if (!areaRef.current || statusRef.current !== 'playing') return;
     const rect = areaRef.current.getBoundingClientRect();
     const pct = ((clientX - rect.left) / rect.width) * 100;
     setPlayerX(Math.max(12, Math.min(88, pct)));
   };
 
   const handleRestart = () => {
+    envelopesRef.current = [];
+    scoreRef.current = 0;
+    statusRef.current = 'playing';
     setScore(0);
     setEnvelopes([]);
     setPopups([]);
     setPlayerX(50);
-    setWon(false);
+    setStatus('playing');
   };
 
   return (
@@ -134,8 +170,8 @@ export default function CatchLetterGame({ onBack }) {
       {/* Arena Permainan */}
       <div
         ref={areaRef}
-        onTouchMove={(e) => updatePointerX(e.touches[0].clientX)}
-        onTouchStart={(e) => updatePointerX(e.touches[0].clientX)}
+        onTouchMove={(e) => e.touches[0] && updatePointerX(e.touches[0].clientX)}
+        onTouchStart={(e) => e.touches[0] && updatePointerX(e.touches[0].clientX)}
         onMouseMove={(e) => e.buttons === 1 && updatePointerX(e.clientX)}
         onClick={(e) => updatePointerX(e.clientX)}
         className="relative w-full h-80 sm:h-88 rounded-2xl border-2 border-dashed border-indigo-200/80 bg-gradient-to-b from-[#eef2ff] via-[#f5f3ff] to-[#fce7f3] overflow-hidden touch-none cursor-pointer"
@@ -187,33 +223,45 @@ export default function CatchLetterGame({ onBack }) {
           className="absolute bottom-3 -translate-x-1/2 w-20 h-22 pointer-events-none transition-[left] duration-75"
         >
           <svg viewBox="0 0 100 105" className="w-full h-full drop-shadow-sm">
-            {/* Bayangan lantai */}
             <ellipse cx="50" cy="99" rx="24" ry="4" fill="#cbd5e1" opacity="0.6" />
-            {/* Antena */}
             <path d="M50 20 Q53 10 62 11" fill="none" stroke="#64748b" strokeWidth="2.5" strokeLinecap="round" />
             <circle cx="64" cy="11" r="3.5" fill="#e0e7ff" stroke="#64748b" strokeWidth="2" />
-            {/* Kepala / Badan Bulat Putih */}
             <rect x="20" y="20" width="60" height="68" rx="24" fill="#ffffff" stroke="#475569" strokeWidth="2.8" />
-            {/* Mata Tersenyum */}
             <path d="M34 45 Q38 39 42 45" fill="none" stroke="#475569" strokeWidth="2.6" strokeLinecap="round" />
             <path d="M58 45 Q62 39 66 45" fill="none" stroke="#475569" strokeWidth="2.6" strokeLinecap="round" />
-            {/* Pipi Merona */}
             <ellipse cx="31" cy="51" rx="4" ry="2.2" fill="#fda4af" opacity="0.7" />
             <ellipse cx="69" cy="51" rx="4" ry="2.2" fill="#fda4af" opacity="0.7" />
-            {/* Mulut Senyum */}
             <path d="M46 53 Q50 58 54 53 Z" fill="#fb7185" stroke="#475569" strokeWidth="1.8" />
-            {/* Amplop / Baki Surat yang Dipegang */}
             <rect x="26" y="64" width="48" height="20" rx="6" fill="#ffe4e6" stroke="#475569" strokeWidth="2.4" />
             <path d="M28 66 L50 76 L72 66" fill="none" stroke="#fda4af" strokeWidth="2" />
             <circle cx="50" cy="74" r="2.5" fill="#fb7185" />
-            {/* Tangan Kiri & Kanan */}
             <circle cx="24" cy="73" r="5" fill="#ffffff" stroke="#475569" strokeWidth="2.4" />
             <circle cx="76" cy="73" r="5" fill="#ffffff" stroke="#475569" strokeWidth="2.4" />
           </svg>
         </div>
 
-        {/* Layar Selesai (10/10 Terkumpul) */}
-        {won && (
+                {/* Layar Gagal jika ada surat yang jatuh sebelum 10/10 */}
+        {status === 'lost' && (
+          <div className="absolute inset-0 bg-white/90 backdrop-blur-xs flex flex-col items-center justify-center p-5 text-center z-20">
+            <span className="text-4xl mb-2">🥺💔</span>
+            <h4 className="text-base sm:text-lg font-extrabold text-rose-600">
+              Yah, Ada Surat yang Jatuh!
+            </h4>
+            <p className="text-xs text-gray-600 mt-1 mb-4">
+              Baru terkumpul <span className="font-bold text-rose-500">{score}/{TARGET_SCORE}</span>. Yuk ulang dari awal sampai 10/10!
+            </p>
+            <button
+              type="button"
+              onClick={handleRestart}
+              className="px-5 py-2 rounded-full bg-rose-500 text-white text-xs font-bold shadow hover:bg-rose-600 active:scale-95 transition-all cursor-pointer"
+            >
+              Ulang dari Awal 🔄
+            </button>
+          </div>
+        )}
+
+        {/* Layar Menang jika 10/10 Terkumpul */}
+        {status === 'won' && (
           <div className="absolute inset-0 bg-white/90 backdrop-blur-xs flex flex-col items-center justify-center p-5 text-center z-20">
             <span className="text-4xl mb-2 animate-bounce">💌✨</span>
             <h4 className="text-base sm:text-lg font-extrabold text-rose-600">
@@ -233,25 +281,31 @@ export default function CatchLetterGame({ onBack }) {
         )}
       </div>
 
-      {/* Bar Petunjuk Bawah & Tombol Panah Kiri/Kanan */}
-         <div className="flex items-center gap-2">
+      {/* Tombol Arah di Tengah Bawah */}
+      <div className="mt-3.5 flex flex-col items-center gap-2">
+        <div className="flex items-center justify-center gap-4">
           <button
             type="button"
-            onClick={() => setPlayerX((x) => Math.max(12, x - 11))}
+            onClick={() => status === 'playing' && setPlayerX((x) => Math.max(12, x - 12))}
             aria-label="Geser kiri"
-            className="w-10 h-9 rounded-xl border border-gray-200 bg-white text-slate-700 text-xs flex items-center justify-center shadow-2xs hover:bg-gray-50 active:scale-90 transition-all cursor-pointer"
+            className="w-12 h-10 rounded-xl border border-gray-200 bg-white text-slate-700 text-sm flex items-center justify-center shadow-xs hover:bg-rose-50 hover:border-rose-200 active:scale-90 transition-all cursor-pointer"
           >
             ◀
           </button>
           <button
             type="button"
-            onClick={() => setPlayerX((x) => Math.min(88, x + 11))}
+            onClick={() => status === 'playing' && setPlayerX((x) => Math.min(88, x + 12))}
             aria-label="Geser kanan"
-            className="w-10 h-9 rounded-xl border border-gray-200 bg-white text-slate-700 text-xs flex items-center justify-center shadow-2xs hover:bg-gray-50 active:scale-90 transition-all cursor-pointer"
+            className="w-12 h-10 rounded-xl border border-gray-200 bg-white text-slate-700 text-sm flex items-center justify-center shadow-xs hover:bg-rose-50 hover:border-rose-200 active:scale-90 transition-all cursor-pointer"
           >
             ▶
           </button>
         </div>
+
+        <p className="text-[11px] text-gray-400">
+          💡 Geser layar / sentuh / tombol panah
+        </p>
       </div>
+    </div>
   );
 }

@@ -3,9 +3,10 @@ import LetterModal from './LetterModal';
 import GrowingTreeSvg from './GrowingTreeSvg';
 import BestGirlCertificate from './BestGirlCertificate';
 
-const START_DATE = new Date('2024-04-27T00:00:00');
+const START_DATE = new Date('2025-08-01T00:00:00+07:00');
 
-export default function LoveTreePage() {
+
+export default function LoveTreePage({ onOpenGames }) {
   const [stage, setStage] = useState('seed');
   const [showLetter, setShowLetter] = useState(false);
   const [timeElapsed, setTimeElapsed] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
@@ -72,32 +73,72 @@ export default function LoveTreePage() {
       </div>
 
       <section className="relative flex flex-col items-center justify-center min-h-dvh w-full px-4 py-10 z-20">
-        {(stage === 'seed' || stage === 'falling') && (
-          <div className="relative flex flex-col items-center justify-center h-[300px] w-full">
+                {(stage === 'seed' || stage === 'falling') && (
+          <div className="relative flex flex-col items-center justify-center h-[340px] w-full">
+            <p
+              className={`text-xs sm:text-sm font-serif italic text-rose-400/90 mb-4 tracking-wide transition-all duration-300 ${
+                stage === 'falling' ? 'opacity-0 -translate-y-2' : 'opacity-100'
+              }`}
+            >
+              a little seed of our story ✨
+            </p>
+
+            {/* Tombol Hati Besar dengan Teks di Dalamnya */}
             <button
               type="button"
               onClick={handleStartTree}
               style={{
-                transform: stage === 'falling' ? 'translateY(125px) scale(0.7)' : 'translateY(0px) scale(1)',
+                transform: stage === 'falling' ? 'translateY(125px) scale(0.35)' : 'translateY(0px) scale(1)',
                 transition: 'transform 0.65s cubic-bezier(0.55, 0.055, 0.675, 0.19)',
               }}
-              className="group flex items-center gap-2.5 cursor-pointer focus:outline-none"
+              className="group relative flex items-center justify-center w-36 h-36 sm:w-40 sm:h-40 cursor-pointer hover:scale-105 active:scale-95 transition-transform focus:outline-none"
             >
-              <svg viewBox="0 0 32 32" className={`w-8 h-8 fill-[#dc2626] drop-shadow-md ${stage === 'seed' ? 'animate-bounce' : ''}`}>
+              {/* Cahaya berdenyut di belakang hati */}
+              <span
+                className={`absolute inset-4 rounded-full bg-rose-400/30 blur-md ${
+                  stage === 'seed' ? 'animate-ping' : 'opacity-0'
+                }`}
+              />
+
+              {/* SVG Hati Utama */}
+              <svg
+                viewBox="0 0 32 32"
+                className={`w-full h-full fill-[#e11d48] drop-shadow-[0_14px_28px_rgba(225,29,72,0.38)] transition-colors duration-300 group-hover:fill-[#be123c] ${
+                  stage === 'seed' ? 'animate-pulse' : ''
+                }`}
+              >
                 <path d="M16 28.5C16 28.5 3 20.2 3 11.2C3 7.1 6.2 4 10.1 4C12.5 4 14.7 5.2 16 7.1C17.3 5.2 19.5 4 21.9 4C25.8 4 29 7.1 29 11.2C29 20.2 16 28.5 16 28.5Z" />
               </svg>
-              <span className={`text-sm sm:text-base font-serif italic text-gray-600 border-b border-gray-400 pb-0.5 transition-opacity duration-300 ${stage === 'falling' ? 'opacity-0' : 'opacity-100'}`}>
-                Click me, love
-              </span>
+
+              {/* Teks di Tengah Hati */}
+              <div
+                className={`absolute inset-0 flex flex-col items-center justify-center pb-2 px-4 text-center pointer-events-none transition-opacity duration-200 ${
+                  stage === 'falling' ? 'opacity-0' : 'opacity-100'
+                }`}
+              >
+                <span className="text-sm sm:text-base font-serif italic font-bold text-white leading-tight drop-shadow-xs">
+                  Pencet Hati Aku Piw, Biar bertumbuh cinta aku 
+                </span>
+                <span className="mt-1 text-[9px] font-sans uppercase tracking-widest text-rose-100/90">
+                  
+                </span>
+              </div>
             </button>
 
-            <div className={`absolute bottom-4 w-64 sm:w-80 h-[1.5px] bg-gray-400/70 rounded-full transition-all duration-500 ${stage === 'falling' ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'}`} />
+            {/* Garis tanah tempat benih jatuh */}
+            <div
+              className={`absolute bottom-4 w-64 sm:w-80 h-[2px] bg-gradient-to-r from-transparent via-rose-400/80 to-transparent rounded-full transition-all duration-500 ${
+                stage === 'falling' ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+              }`}
+            />
           </div>
         )}
 
         {isTreeGrowing && (
           <div className="relative w-full max-w-4xl flex flex-col md:flex-row items-center justify-center min-h-[70dvh]">
-            <div
+            
+
+            <GrowingTreeSvg isGrowing={isTreeGrowing} isBloomed={isBloomed} isShifted={stage === 'shifted'} /><div
               className={`flex flex-col items-center md:items-start text-center md:text-left relative z-30 transition-all duration-1000 ${
                 stage === 'shifted'
                   ? 'opacity-100 translate-y-0 mb-6 md:mb-0 md:mr-10 pointer-events-auto'
@@ -113,12 +154,12 @@ export default function LoveTreePage() {
                   <path d="M16 28.5C16 28.5 3 20.2 3 11.2C3 7.1 6.2 4 10.1 4C12.5 4 14.7 5.2 16 7.1C17.3 5.2 19.5 4 21.9 4C25.8 4 29 7.1 29 11.2C29 20.2 16 28.5 16 28.5Z" />
                 </svg>
                 <span className="absolute text-xs font-serif font-semibold text-white tracking-wide pb-1 pointer-events-none">
-                  Letter
+                  Click!
                 </span>
               </button>
 
               <p className="text-sm sm:text-base font-serif italic text-gray-600 mb-1.5">
-                Our time together...
+                Sudah {timeElapsed.days} hari kita bersama, dan aku ingin mengingatkanmu bahwa cintaku padamu tak akan pernah pudar.
               </p>
               <div className="flex flex-wrap items-baseline justify-center md:justify-start gap-1.5 font-serif text-gray-800">
                 <span className="text-2xl sm:text-3xl font-bold">{timeElapsed.days}</span>
@@ -131,8 +172,6 @@ export default function LoveTreePage() {
                 <span className="text-xs text-gray-500">secs</span>
               </div>
             </div>
-
-            <GrowingTreeSvg isGrowing={isTreeGrowing} isBloomed={isBloomed} isShifted={stage === 'shifted'} />
           </div>
         )}
 
@@ -144,7 +183,8 @@ export default function LoveTreePage() {
         )}
       </section>
 
-      {stage === 'shifted' && <BestGirlCertificate />}
+            {stage === 'shifted' && <BestGirlCertificate onOpenGames={onOpenGames} />}
+
 
       {showLetter && <LetterModal onClose={() => setShowLetter(false)} />}
     </div>

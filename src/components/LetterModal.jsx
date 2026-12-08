@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
 
 const PARAGRAPHS = [
-  'Hi, my love.\nI just wanted to remind you how special you are to me and celebrate every second we have shared. Our time together has been a wonderful gift, full of laughs, dreams and moments I will keep forever in my heart.',
-  'Every day by your side is a new adventure and a reason to smile. You are the light that brightens my days. Thank you for so much love. I love you very much.',
+  'Hay, Kurrrr.\nSemangat selalu ya, Safira yang cantik dan manis. Aku yakin kamu anak yang kuat. Seberat apa pun keadaannya, serumit apa pun, dan secapek apa pun masalahnya, kamu harus percaya pada diri sendiri. Kamu pasti bisa melewati semuanya dan aku yakin kamu pasti bisa.',
+  'tetaplah jadi gadis cantik yang punya berjuta-juta energi untuk ceria, teruslah ukir karirmu dengan penuh semangat dan tetaplah melangkah dengan langkah kecil yang penuh rasa syukur. \n Aku si MASO masih disini buat Safiraaa, Aku engga kemana-mana. Maaf ya kemarin buat kamu kesel, Aku sayang sama kamuu. hehehe malu',
 ];
 
-const POLAROIDS = [
-  { id: 1, rotate: '-rotate-6', emoji: '🐱💞🐻', caption: 'Always us', bg: 'bg-rose-50' },
-  { id: 2, rotate: 'rotate-3', emoji: '🐾🥰🐱', caption: 'My favorite', bg: 'bg-amber-50' },
-  { id: 3, rotate: '-rotate-3', emoji: '🧸💖🐰', caption: 'Sweet days', bg: 'bg-pink-50' },
-  { id: 4, rotate: 'rotate-6', emoji: '✨😻🌙', caption: 'Forever', bg: 'bg-sky-50' },
+const POLAROID_PHOTOS = [
+  { id: 1, src: '/1.jpg', caption: 'Always us', rotate: '-rotate-3' },
+  { id: 2, src: '/2.jpg', caption: 'My favorite', rotate: 'rotate-2' },
+  { id: 3, src: '/3.jpg', caption: 'Sweet days', rotate: '-rotate-2' },
+  { id: 4, src: '/4.jpg', caption: 'Forever', rotate: 'rotate-3' },
 ];
 
 export default function LetterModal({ onClose }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen]= useState(false);
   const [p1Text, setP1Text] = useState('');
   const [p2Text, setP2Text] = useState('');
 
@@ -103,7 +103,7 @@ export default function LetterModal({ onClose }) {
           {/* Header Surat "Dearest, Safira" */}
           <div className="text-center border-b border-dashed border-rose-200 pb-3 mb-4">
             <p className="font-brush text-2xl sm:text-3xl text-rose-500 leading-tight">
-              Dearest,
+              Buat,
             </p>
             <p className="font-brush text-xl sm:text-2xl text-gray-700 -mt-1">
               Kurnia Ayu Aiza Safira
@@ -135,31 +135,27 @@ export default function LetterModal({ onClose }) {
           </div>
 
           {/* Bagian Bawah: Deretan Foto Polaroid & Prangko Bunga */}
-          <div className="mt-6 pt-3 flex items-end justify-between gap-2">
-            {/* 4 Foto Polaroid */}
-            <div className="grid grid-cols-4 gap-2 sm:gap-2.5 flex-1">
-              {POLAROIDS.map((item) => (
-                <div
-                  key={item.id}
-                  className={`${item.rotate} bg-white p-1.5 pb-2.5 rounded-xs shadow-md border border-stone-200 flex flex-col items-center`}
-                >
-                  <div className={`w-full aspect-square ${item.bg} flex items-center justify-center text-lg sm:text-xl rounded-2xs`}>
-                    {item.emoji}
-                  </div>
-                  <span className="mt-1 text-[8px] sm:text-[9px] font-serif italic text-gray-500 truncate max-w-full">
-                    {item.caption}
-                  </span>
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 px-4 my-6">
+            {POLAROID_PHOTOS.map((item) => (
+              <div
+                key={item.id}
+                className={`bg-white p-2.5 pb-4 rounded-sm shadow-[0_8px_20px_rgba(0,0,0,0.08)] border border-gray-100 transition-transform duration-300 hover:scale-105 hover:rotate-0 ${item.rotate}`}
+              >
+                {/* Bingkai Foto */}
+                <div className="w-28 h-32 sm:w-32 sm:h-36 bg-rose-50 overflow-hidden">
+                  <img
+                    src={item.src}
+                    alt={item.caption}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-              ))}
-            </div>
 
-            {/* Prangko Bunga Pojok Kanan Bawah */}
-            <div className="shrink-0 w-12 h-14 bg-rose-50 border-2 border-dashed border-rose-300 p-1 flex flex-col items-center justify-center shadow-xs rotate-3">
-              <span className="text-lg leading-none">🌷</span>
-              <span className="text-[7px] font-mono uppercase tracking-tighter text-rose-500 mt-1">
-                LOVE POST
-              </span>
-            </div>
+                {/* Tulisan Bawah Polaroid */}
+                <p className="mt-2.5 text-center font-serif italic text-xs sm:text-sm text-gray-600">
+                  {item.caption}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

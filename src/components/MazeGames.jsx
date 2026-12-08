@@ -166,16 +166,16 @@ export default function MazeGames({ onBack }) {
             {step === 'dialog' && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/55 p-3 rounded-xl">
                 <div className="w-full max-w-[270px] bg-zinc-900 border-2 border-pink-400 rounded-xl p-4 text-left text-white shadow-2xl">
-                  <p className="text-xs font-bold text-pink-400 mb-1">My Love ❤️</p>
+                  <p className="text-xs font-bold text-pink-400 mb-1 text-center">Menangggggg</p>
                   <p className="text-xs font-mono leading-relaxed mb-3">
-                    &quot;Yay! You did it so easy huh 💕 I love youuuuu soooooo muuuuchhhhh!!!!!! 🥰&quot;
+                    &quot;Yay! Dari awal aku memang yakin kamu pasti bisa!💕 I love youuuuu soooooo muuuuchhhhh!!!!!! 🥰&quot;
                   </p>
                   <button
                     type="button"
                     onClick={() => setStep('reward')}
                     className="w-full py-1.5 rounded bg-rose-600 text-xs font-bold hover:bg-rose-500 cursor-pointer"
                   >
-                    Next 💌
+                    Lanjut 💌
                   </button>
                 </div>
               </div>
