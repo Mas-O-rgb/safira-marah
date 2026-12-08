@@ -1,38 +1,83 @@
 import React, { useState } from 'react';
-import MazeGames from './MazeGames';
+import MazeGame from './MazeGames';
+import CatchLetterGame from './CatchLetterGame';
 
 export default function MiniGamesHub({ onBackToTree }) {
-  const [selected, setSelected] = useState(null);
+  const [activeGame, setActiveGame] = useState(null);
 
-  if (selected === 'maze') {
-    return <MazeGames onBack={() => setSelected(null)} />;
+  if (activeGame === 'catch') {
+    return (
+      <div className="min-h-dvh w-full bg-gradient-to-b from-[#fff5f7] via-[#ffeef2] to-[#dbeafe] flex flex-col items-center justify-center px-4 py-10">
+        <CatchLetterGame onBack={() => setActiveGame(null)} />
+      </div>
+    );
+  }
+
+  if (activeGame === 'maze') {
+    return <MazeGame onBack={() => setActiveGame(null)} />;
   }
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-dvh w-full bg-gradient-to-b from-[#fff5f7] to-[#fce7f3] px-5 py-10 select-none">
-      <p className="text-xs italic text-rose-400 font-serif mb-1">for my favorite person</p>
-      <h1 className="text-2xl sm:text-3xl font-serif font-bold text-rose-800 mb-2">Mini Games 🎮</h1>
-      <p className="text-xs text-gray-500 mb-7 text-center">Play the cute maze game to unlock a little surprise</p>
+    <div className="min-h-dvh w-full bg-gradient-to-b from-[#fff5f7] via-[#ffeef2] to-[#dbeafe] flex flex-col items-center justify-center px-4 py-10">
+      <div className="w-full max-w-sm text-center">
+        <p className="text-xs font-serif italic text-rose-400 mb-1">
+          for my favorite person
+        </p>
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-800 mb-1">
+          Mini Games 🎮
+        </h2>
+        <p className="text-xs text-gray-500 mb-6">
+          Play the cute mini games to unlock a little surprise
+        </p>
 
-      <div className="w-full max-w-sm flex flex-col gap-3.5">
+        <div className="flex flex-col gap-3">
+          {/* Pilihan 1: Tangkap Surat Cinta */}
+          <button
+            type="button"
+            onClick={() => setActiveGame('catch')}
+            className="w-full bg-white/95 hover:bg-white rounded-2xl p-4 shadow-md border border-rose-100 flex items-center gap-3.5 text-left transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+          >
+            <div className="w-11 h-11 rounded-xl bg-rose-100 flex items-center justify-center text-xl shrink-0">
+              💌
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-gray-800">
+                Tangkap Surat Cinta
+              </h3>
+              <p className="text-[11px] text-gray-500">
+                Kumpulkan 10 amplop cinta yang jatuh
+              </p>
+            </div>
+          </button>
+
+          {/* Pilihan 2: Find Me in the Maze */}
+          <button
+            type="button"
+            onClick={() => setActiveGame('maze')}
+            className="w-full bg-white/95 hover:bg-white rounded-2xl p-4 shadow-md border border-rose-100 flex items-center gap-3.5 text-left transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+          >
+            <div className="w-11 h-11 rounded-xl bg-pink-100 flex items-center justify-center text-xl shrink-0">
+              💖
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-gray-800">
+                Find Me in the Maze
+              </h3>
+              <p className="text-[11px] text-gray-500">
+                Reach the exit for a starry night reward
+              </p>
+            </div>
+          </button>
+        </div>
+
         <button
           type="button"
-          onClick={() => setSelected('maze')}
-          className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-md border border-pink-100 hover:scale-102 active:scale-98 transition-transform text-left cursor-pointer"
+          onClick={onBackToTree}
+          className="mt-6 text-xs font-serif italic text-rose-500 hover:underline cursor-pointer"
         >
-          <span className="text-3xl">🧩</span>
-          <div>
-            <h3 className="text-sm font-bold text-gray-800">Find Me in the Maze</h3>
-            <p className="text-xs text-gray-500">Reach the exit for a starry night reward</p>
-          </div>
-        </button>
-      </div>
-
-      {onBackToTree && (
-        <button type="button" onClick={onBackToTree} className="mt-8 text-xs text-rose-500 underline font-serif cursor-pointer">
           ← Back to Love Tree
         </button>
-      )}
+      </div>
     </div>
   );
 }

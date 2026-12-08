@@ -98,21 +98,21 @@ export default function LoveTreePage() {
         {isTreeGrowing && (
           <div className="relative w-full max-w-4xl flex flex-col md:flex-row items-center justify-center min-h-[70dvh]">
             <div
-              className={`flex flex-col items-center md:items-start text-center md:text-left z-20 transition-all duration-1000 ${
+              className={`flex flex-col items-center md:items-start text-center md:text-left relative z-30 transition-all duration-1000 ${
                 stage === 'shifted'
-                  ? 'opacity-100 translate-y-0 mb-6 md:mb-0 md:mr-10'
+                  ? 'opacity-100 translate-y-0 mb-6 md:mb-0 md:mr-10 pointer-events-auto'
                   : 'opacity-0 translate-y-6 pointer-events-none h-0 md:h-auto overflow-hidden'
               }`}
             >
               <button
                 type="button"
                 onClick={() => setShowLetter(true)}
-                className="group relative flex items-center justify-center w-20 h-18 mb-4 cursor-pointer hover:scale-110 active:scale-95 transition-transform focus:outline-none"
+                className="group relative z-30 pointer-events-auto flex items-center justify-center w-20 h-18 mb-4 cursor-pointer hover:scale-110 active:scale-95 transition-transform focus:outline-none"
               >
-                <svg viewBox="0 0 32 32" className="w-full h-full fill-[#e11d48] drop-shadow-lg animate-pulse">
+                <svg viewBox="0 0 32 32" className="w-full h-full fill-[#e11d48] drop-shadow-lg animate-pulse pointer-events-none">
                   <path d="M16 28.5C16 28.5 3 20.2 3 11.2C3 7.1 6.2 4 10.1 4C12.5 4 14.7 5.2 16 7.1C17.3 5.2 19.5 4 21.9 4C25.8 4 29 7.1 29 11.2C29 20.2 16 28.5 16 28.5Z" />
                 </svg>
-                <span className="absolute text-xs font-serif font-semibold text-white tracking-wide pb-1">
+                <span className="absolute text-xs font-serif font-semibold text-white tracking-wide pb-1 pointer-events-none">
                   Letter
                 </span>
               </button>

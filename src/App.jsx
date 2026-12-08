@@ -16,7 +16,7 @@ function App() {
           <button
             type="button"
             onClick={() => setPage('games')}
-            className="fixed bottom-5 right-5 z-30 px-4 py-2 rounded-full bg-rose-600 text-white text-xs font-semibold shadow-lg hover:bg-rose-500 active:scale-95 transition-all cursor-pointer"
+            className="fixed bottom-5 right-5 z-40 px-4 py-2 rounded-full bg-rose-600 text-white text-xs font-semibold shadow-lg hover:bg-rose-500 active:scale-95 transition-all cursor-pointer"
           >
             Mini Games 🎮
           </button>
