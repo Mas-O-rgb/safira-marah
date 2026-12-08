@@ -209,7 +209,7 @@ export default function MazeReward({ onPlayAgain, onBack }) {
         </>
       )}
 
-            {/* Judul Utama di Atas dengan Animasi Ketik & Cahaya Lembut */}
+                  {/* Judul Utama di Atas dengan Animasi Ketik & Cahaya Lembut */}
       <div className="relative z-20 mt-9 px-4 text-center">
         <h1
           style={{
