@@ -1,20 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import MazeReward from './MazeReward';
 
-const MAZE_GRID = [,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
+const MAZE_ROWS = [
+  '1111111111111',
+  '1000100000101',
+  '1010101110101',
+  '1010001000001',
+  '1011111011101',
+  '1000000010001',
+  '1110111110111',
+  '1000100000101',
+  '1011101111101',
+  '1010001000001',
+  '1010111011111',
+  '1000000000001',
+  '1111111111101',
 ];
+
+const MAZE_GRID = MAZE_ROWS.map((row) => row.split('').map(Number));
 
 export default function MazeGames({ onBack }) {
   const [step, setStep] = useState('intro');

@@ -9,11 +9,10 @@ const PIECES = [
 
 const HEART_D = 'M100 45 C100 15 55 5 30 30 C5 55 15 95 100 175 C185 95 195 55 170 30 C145 5 100 15 100 45 Z';
 
-// Variasi 4 jenis bunga pastel & cerah seperti di video
 function BouquetFlower({ type, colors }) {
   if (type === 'rose') {
     return (
-      <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-md">
+      <svg viewBox="0 0 100 100" className="w-full h-full">
         <circle cx="50" cy="50" r="44" fill={colors[0]} />
         {[0, 60, 120, 180, 240, 300].map((a) => (
           <path key={a} d="M50 50 C20 20 80 20 50 50 Z" fill={colors[1]} transform={`rotate(${a} 50 50) scale(1.4) translate(-14 -14)`} />
@@ -27,7 +26,7 @@ function BouquetFlower({ type, colors }) {
   }
   if (type === 'sunflower') {
     return (
-      <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-md">
+      <svg viewBox="0 0 100 100" className="w-full h-full">
         {Array.from({ length: 12 }, (_, i) => i * 30).map((a) => (
           <ellipse key={a} cx="50" cy="20" rx="8" ry="22" fill={colors[0]} transform={`rotate(${a} 50 50)`} />
         ))}
@@ -37,7 +36,7 @@ function BouquetFlower({ type, colors }) {
     );
   }
   return (
-    <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-md">
+    <svg viewBox="0 0 100 100" className="w-full h-full">
       {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
         <ellipse key={a} cx="50" cy="22" rx="11" ry="24" fill={colors[0]} transform={`rotate(${a} 50 50)`} />
       ))}
@@ -52,21 +51,21 @@ export default function PuzzleLogin({ onComplete }) {
   const [drag, setDrag] = useState(null);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [done, setDone] = useState(false);
-  const [phase, setPhase] = useState(0); // 0: hati, 1: taman bunga mekar penuh, 2: memudar ke notes
+  const [phase, setPhase] = useState(0);
 
   const flowers = useMemo(() => {
     const styles = [
-      { type: 'rose', colors: ['#f9a8d4', '#f472b6', '#fbcfe8'] },      // Mawar pink
-      { type: 'rose', colors: ['#fed7aa', '#fdba74', '#ffedd5'] },      // Mawar peach/krem
-      { type: 'daisy', colors: ['#ffffff', '#fde047', '#fef08a'] },     // Daisy putih
-      { type: 'daisy', colors: ['#ddd6fe', '#a78bfa', '#ede9fe'] },     // Lavender ungu
-      { type: 'sunflower', colors: ['#fde047', '#92400e', '#78350f'] }, // Bunga matahari
+      { type: 'rose', colors: ['#f9a8d4', '#f472b6', '#fbcfe8'] },
+      { type: 'rose', colors: ['#fed7aa', '#fdba74', '#ffedd5'] },
+      { type: 'daisy', colors: ['#ffffff', '#fde047', '#fef08a'] },
+      { type: 'daisy', colors: ['#ddd6fe', '#a78bfa', '#ede9fe'] },
+      { type: 'sunflower', colors: ['#fde047', '#92400e', '#78350f'] },
     ];
 
     const screenW = typeof window !== 'undefined' ? window.innerWidth : 390;
     const screenH = typeof window !== 'undefined' ? window.innerHeight : 844;
-    const cols = 11;
-    const rows = 14;
+    const cols = 6;
+    const rows = 8;
 
     return Array.from({ length: cols * rows }, (_, i) => {
       const col = i % cols;
@@ -83,10 +82,10 @@ export default function PuzzleLogin({ onComplete }) {
         id: i,
         x,
         y,
-        sc: 0.95 + Math.random() * 0.75,
+        sc: 1.05 + Math.random() * 0.65,
         rot: Math.floor(Math.random() * 360),
-        delay: Math.floor(dist * 450 + Math.random() * 150),
-        sz: 72 + Math.floor(Math.random() * 44),
+        delay: Math.floor(dist * 380 + Math.random() * 120),
+        sz: 95 + Math.floor(Math.random() * 45),
         ...style,
       };
     });
@@ -155,7 +154,7 @@ export default function PuzzleLogin({ onComplete }) {
                 zIndex: isDrag ? 30 : isLock ? 10 : 20,
                 transition: isDrag ? 'none' : 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)',
               }}
-              className={`absolute inset-0 ${isLock ? 'pointer-events-none' : 'cursor-grab active:cursor-grabbing'} ${done ? 'opacity-0 transition-opacity duration-200' : 'opacity-100'}`}
+              className={`absolute inset-0 will-change-transform ${isLock ? 'pointer-events-none' : 'cursor-grab active:cursor-grabbing'} ${done ? 'opacity-0 transition-opacity duration-200' : 'opacity-100'}`}
             >
               <svg viewBox="0 0 200 200" className="w-full h-full overflow-visible drop-shadow-md">
                 <defs>
@@ -171,7 +170,7 @@ export default function PuzzleLogin({ onComplete }) {
         {done && (
           <div className={`absolute inset-0 z-30 flex items-center justify-center pointer-events-none transition-opacity duration-500 ${phase > 0 ? 'opacity-0' : 'opacity-100'}`}>
             <div className="absolute w-40 h-40 rounded-full bg-rose-400/40 animate-ping" />
-            <svg viewBox="0 0 200 200" className="w-full h-full scale-105 drop-shadow-[0_0_20px_rgba(220,38,38,0.4)]">
+            <svg viewBox="0 0 200 200" className="w-full h-full scale-105">
               <path d={HEART_D} fill="#dc2626" />
             </svg>
           </div>
@@ -182,7 +181,6 @@ export default function PuzzleLogin({ onComplete }) {
         drag each piece into place
       </p>
 
-      {/* Taman Bunga Warna-Warni Mekar dari Tengah */}
       {done && (
         <div
           className={`fixed inset-0 z-50 pointer-events-none flex items-center justify-center overflow-hidden transition-opacity duration-700 ${
@@ -205,7 +203,7 @@ export default function PuzzleLogin({ onComplete }) {
                       : 'translate(0px, 0px) scale(0) rotate(0deg)',
                     transition: `transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) ${f.delay}ms`,
                   }}
-                  className="absolute top-0 left-0"
+                  className="absolute top-0 left-0 will-change-transform"
                 >
                   <BouquetFlower type={f.type} colors={f.colors} />
                 </div>
