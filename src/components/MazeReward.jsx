@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 
-const TITLE_TEXT = 'Akhirnya mereka bertemu';
+const TITLE_TEXT = 'Yeayy, Akhirnya mereka bertemu. Makasih ya piw';
 
 function PixelCloud({ className, palette }) {
   return (

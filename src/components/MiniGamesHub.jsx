@@ -20,14 +20,14 @@ export default function MiniGamesHub({ onBackToTree }) {
   return (
     <div className="min-h-dvh w-full bg-gradient-to-b from-[#fff5f7] via-[#ffeef2] to-[#dbeafe] flex flex-col items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm text-center">
-        <p className="text-xs font-serif italic text-rose-400 mb-1">
-          for my favorite person
-        </p>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-800 mb-1">
           Mini Games 🎮
         </h2>
-        <p className="text-xs text-gray-500 mb-6">
-          Play the cute mini games to unlock a little surprise
+        <p className="text-xs font-serif italic text-rose-400 mb-1">
+          Game buat Safiraaa 💖
+        </p>
+        <p className="text-xs font-serif italic text-rose-400 mb-1">
+          Dimainin sampe selesai yaa piwww!!!
         </p>
 
         <div className="flex flex-col gap-3">
@@ -61,10 +61,10 @@ export default function MiniGamesHub({ onBackToTree }) {
             </div>
             <div>
               <h3 className="text-sm font-bold text-gray-800">
-                Find Me in the Maze
+                Kucing ngablu
               </h3>
               <p className="text-[11px] text-gray-500">
-                Reach the exit for a starry night reward
+                Kucing tersesat di labirin, bantuin dong piw 🐱💗
               </p>
             </div>
           </button>
