@@ -19,7 +19,6 @@ const MAZE_ROWS = [
 
 const MAZE_GRID = MAZE_ROWS.map((row) => row.split('').map(Number));
 
-// Avatar Kucing Pixel Putih (Pemain) & Kucing Pixel Hitam (Tujuan)
 function MazeCatAvatar({ isBlack }) {
   const fill = isBlack ? '#09090b' : '#ffffff';
   const stroke = isBlack ? 'none' : '#9d174d';
@@ -27,18 +26,15 @@ function MazeCatAvatar({ isBlack }) {
 
   return (
     <svg viewBox="0 0 16 16" shapeRendering="crispEdges" className="w-5 h-5 sm:w-6 sm:h-6">
-      {/* Telinga & Kepala */}
       <path
         d="M3 2h2v2H3z M11 2h2v2h-2z M3 4h10v7H3z M2 6h12v4H2z"
         fill={fill}
         stroke={stroke}
         strokeWidth={isBlack ? 0 : 0.7}
       />
-      {/* Mata & Hidung */}
       <rect x="5" y="7" width="1.5" height="1.5" fill={eye} />
       <rect x="9.5" y="7" width="1.5" height="1.5" fill={eye} />
       <rect x="7.2" y="9" width="1.6" height="1" fill="#f43f5e" />
-      {/* Badan & Kaki */}
       <path d="M4 11h8v3H4z M4 14h2v1H4z M10 14h2v1h-2z" fill={fill} />
     </svg>
   );
@@ -49,7 +45,8 @@ export default function MazeGames({ onBack }) {
   const [noPos, setNoPos] = useState({ x: 0, y: 0 });
   const [player, setPlayer] = useState({ r: 1, c: 1 });
 
-  const dodgeNo = () => setNoPos({ x: (Math.random() - 0.5) * 180, y: (Math.random() - 0.5) * 200 });
+  const dodgeNo = () =>
+    setNoPos({ x: (Math.random() - 0.5) * 180, y: (Math.random() - 0.5) * 200 });
 
   const move = (dr, dc) => {
     if (step !== 'play') return;
@@ -85,33 +82,35 @@ export default function MazeGames({ onBack }) {
   return (
     <div className="relative flex flex-col items-center justify-center min-h-dvh w-full overflow-hidden select-none">
       {step === 'intro' && (
-        <div className="flex flex-col items-center justify-center min-h-dvh w-full bg-[#f5f3f4] px-4 text-center">
-          <div className="text-6xl mb-3 animate-bounce">🐱💕</div>
-          <h2 className="text-3xl font-bold text-gray-800">Hello</h2>
-          <h1 className="text-4xl font-extrabold text-[#9d174d] mb-2">My Baby!</h1>
-          <p className="text-sm text-gray-500 mb-6">Do you want to play a game?</p>
-
-          <div className="relative flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => setStep('details')}
-              className="px-6 py-2.5 rounded-full bg-[#9d174d] text-white text-sm font-semibold shadow-md hover:scale-105 transition-transform cursor-pointer"
-            >
-              Yes! I want to play, baby 💞
-            </button>
-            <button
-              type="button"
-              onMouseEnter={dodgeNo}
-              onClick={dodgeNo}
-              style={{ transform: `translate(${noPos.x}px, ${noPos.y}px)` }}
-              className="px-5 py-2.5 rounded-full bg-white text-gray-600 text-sm border border-gray-300 shadow-sm transition-transform duration-200 cursor-pointer"
-            >
-              No! I don&apos;t want to play
-            </button>
+        <div className="flex flex-col items-center justify-center min-h-dvh w-full bg-[#fdf2f8] px-4">
+          <div className="w-full max-w-[330px] bg-white rounded-3xl p-6 shadow-xl border-2 border-pink-200 text-center">
+            <div className="text-5xl mb-3">🐾💕</div>
+            <h2 className="text-xl font-extrabold text-[#9d174d] mb-2">
+              Mau bantuin kucing putih ketemu kucing hitam gak? 🥺
+            </h2>
+            <p className="text-xs text-gray-500 mb-6">
+              Ada hadiah spesial menanti kalau berhasil sampai tujuan!
+            </p>
+            <div className="relative flex items-center justify-center gap-3 min-h-[48px]">
+              <button
+                type="button"
+                onClick={() => setStep('details')}
+                className="px-6 py-2.5 rounded-full bg-[#e11d48] text-white text-sm font-bold shadow hover:bg-rose-700 cursor-pointer"
+              >
+                Mauuu 💖
+              </button>
+              <button
+                type="button"
+                onMouseEnter={dodgeNo}
+                onTouchStart={dodgeNo}
+                onClick={dodgeNo}
+                style={{ transform: `translate(${noPos.x}px, ${noPos.y}px)` }}
+                className="px-5 py-2.5 rounded-full bg-gray-200 text-gray-600 text-xs font-semibold transition-transform duration-200 cursor-pointer"
+              >
+                Gamau 😜
+              </button>
+            </div>
           </div>
-          <button type="button" onClick={onBack} className="mt-10 text-xs text-gray-400 underline cursor-pointer">
-            ← Back to Menu
-          </button>
         </div>
       )}
 

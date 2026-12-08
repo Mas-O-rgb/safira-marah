@@ -64,7 +64,7 @@ export default function BestGirlCertificate({ onOpenGames }) {
       {/* Slide Sertifikat Mewah & Kontras Tinggi */}
             <section
         ref={sectionRef}
-        className="relative w-full flex flex-col items-center justify-center px-4 pt-8 pb-16 z-20"
+        className="relative w-full flex flex-col items-center justify-center px-4 pt-8 pb-1 z-20"
       >
 
         {/* Bingkai Luar Berlapis */}
@@ -95,9 +95,13 @@ export default function BestGirlCertificate({ onOpenGames }) {
             </p>
 
             {/* Judul Utama */}
-            <h2 className="relative mt-1.5 text-3xl sm:text-4xl font-black tracking-wider text-[#1f2937]">
-              SERTIFIKAT
-            </h2>
+            <h2
+  style={{ color: '#881337' }}
+  className="relative mt-1.5 text-3xl sm:text-4xl font-black tracking-wider text-[#881337]"
+>
+  SERTIFIKAT
+</h2>
+
 
             {/* Pita Kategori */}
             <div className="relative mt-3 inline-block px-6 py-1.5 rounded-full bg-gradient-to-r from-[#9f1239] via-[#be123c] to-[#db2777] text-white text-[11px] sm:text-xs font-extrabold tracking-widest uppercase shadow-md">

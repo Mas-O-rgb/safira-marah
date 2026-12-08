@@ -56,7 +56,13 @@ export default function PuzzleLogin({ onComplete }) {
     >
       <div className={`text-center z-10 transition-opacity duration-500 ${done ? 'opacity-0' : 'opacity-100'}`}>
         <p className="text-xs italic text-rose-400 font-serif mb-1">CilukBaaaaa</p>
-        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#c81e2b]">Buat Princess Safiraaa</h1>
+        <h1
+  style={{ color: '#9f1239' }}
+  className="text-2xl sm:text-3xl font-serif font-bold text-[#9f1239] mt-1"
+>
+  Buat Princess Safiraaa
+</h1>
+
         <p className="text-sm italic text-gray-500 mt-1.5 font-serif">Pasang dulu kepingan puzzle-nya</p>
       </div>
 
